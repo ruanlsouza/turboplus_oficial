@@ -1,0 +1,14 @@
+TURBOPLUS - COMO EXECUTAR
+
+1. Abra a pasta turboplus2.0 no IntelliJ ou Eclipse.
+2. Confira se o MySQL está iniciado.
+3. No arquivo src/main/resources/application.properties, confira:
+   DB_URL (padrão: jdbc:mysql://localhost:3306/turboplus_db?createDatabaseIfNotExist=true)
+   DB_USER (padrão: root)
+   DB_PASSWORD (padrão: Senai@499)
+   Se a senha do seu MySQL for diferente, altere DB_PASSWORD ou a senha padrão no arquivo.
+4. Execute a classe TurboplusApplication.java.
+5. Abra http://localhost:8080
+
+Se aparecer erro de conexão com MySQL, o problema é o serviço/usuário/senha do banco,
+não o endereço localhost. Veja a primeira mensagem ERROR no console.

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Turbo Plus — oficina automotiva, revisão, alinhamento e diagnóstico.">
+<title>Turbo Plus | Oficina Automotiva</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#" aria-label="Turbo Plus início">TURBO PLUS</a>
+  <nav class="nav" aria-label="Navegação principal">
+    <button class="active" data-page="inicio">Início</button>
+    <button data-page="servicos">Serviços</button>
+    <button data-page="perfil">Perfil</button>
+    <button data-page="login">Login</button>
+  </nav>
+  <button class="user-icon" type="button" data-go="perfil" aria-label="Abrir perfil">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="currentColor"/><path d="M4.8 20c.5-4 3.1-6.1 7.2-6.1s6.7 2.1 7.2 6.1" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main>
+<section class="page active" id="inicio">
+  <div class="carousel" aria-label="Destaques da Turbo Plus">
+    <article class="slide active" style="background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85')">
+      <div class="slide-copy"><div class="kicker">TURBO PLUS</div><h1>Desempenho que<br>impressiona.</h1><p>Serviços automotivos com qualidade, organização e atendimento pensado para você.</p><button class="btn btn-light" data-go="servicos">Ver serviços</button></div>
+    </article>
+    <article class="slide" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85')">
+      <div class="slide-copy"><div class="kicker">CUIDADO COMPLETO</div><h1>Seu carro em<br>boas mãos.</h1><p>Manutenção e atenção aos detalhes para você dirigir com mais tranquilidade.</p><button class="btn btn-light" data-go="servicos">Conhecer serviços</button></div>
+    </article>
+    <article class="slide" style="background-image:url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1800&q=85')">
+      <div class="slide-copy"><div class="kicker">ATENDIMENTO TURBO PLUS</div><h1>Qualidade em<br>cada detalhe.</h1><p>Agende seu atendimento e conte com uma equipe pronta para ajudar.</p><button class="btn btn-light" data-go="servicos">Agendar agora</button></div>
+    </article>
+    <button class="carousel-control prev" id="prevSlide" aria-label="Imagem anterior">‹</button>
+    <button class="carousel-control next" id="nextSlide" aria-label="Próxima imagem">›</button>
+    <div class="carousel-dots"><button class="active" data-slide="0" aria-label="Slide 1"></button><button data-slide="1" aria-label="Slide 2"></button><button data-slide="2" aria-label="Slide 3"></button></div>
+  </div>
+  <div class="welcome">
+    <h2>Bem-vindo à Turbo Plus</h2>
+    <p class="sub">Use a navegação acima para acessar cada página.</p>
+    <div class="quick-grid">
+      <article class="quick-card"><div class="ico">🔧</div><h3>Serviços</h3><p>Veja os serviços disponíveis.</p></article>
+      <article class="quick-card"><div class="ico">👤</div><h3>Perfil</h3><p>Cadastre seus dados pessoais.</p></article>
+      <article class="quick-card"><div class="ico">▦</div><h3>Agendamento</h3><p>Solicite seu atendimento.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="servicos">
+  <div class="content">
+    <h1>Serviços</h1><p class="sub">Escolha o serviço que você precisa.</p>
+    <div class="service-grid">
+      <article class="service-card"><div class="ico">🔧</div><h3>Revisão completa</h3><p>Verificação dos principais componentes do veículo.</p></article>
+      <article class="service-card"><div class="ico">◉</div><h3>Alinhamento</h3><p>Mais estabilidade e conforto para dirigir.</p></article>
+      <article class="service-card"><div class="ico">⚙</div><h3>Diagnóstico</h3><p>Análise para identificar possíveis falhas.</p></article>
+    </div>
+    <form class="form-panel" id="bookingForm">
+      <h2>Agendamento</h2>
+      <div class="form-grid">
+        <div class="field"><label for="nomeAg">Nome</label><input id="nomeAg" required placeholder="Seu nome"></div>
+        <div class="field"><label for="whatsAg">WhatsApp</label><input id="whatsAg" required placeholder="Seu WhatsApp"></div>
+        <div class="field"><label for="servicoAg">Serviço</label><select id="servicoAg" required><option value="">Selecione</option><option>Revisão completa</option><option>Alinhamento</option><option>Diagnóstico</option></select></div>
+        <div class="field"><label for="dataAg">Data</label><input id="dataAg" type="date" required></div>
+      </div>
+      <div class="form-action"><button class="btn" type="submit">Confirmar</button></div>
+      <p class="hint">Sua solicitação será enviada para análise da equipe.</p>
+    </form>
+    <div class="notice" id="bookingNotice" role="status"></div>
+  </div>
+</section>
+
+<section class="page" id="perfil">
+  <div class="content">
+    <h1>Seu perfil</h1><p class="sub">Preencha seus dados para facilitar seu atendimento.</p>
+    <form class="form-panel profile-panel" id="profileForm">
+      <h2>Seu perfil</h2>
+      <div class="form-grid">
+        <div class="field wide"><label for="nomePerfil">Nome completo</label><input id="nomePerfil" required placeholder="Digite seu nome"></div>
+        <div class="field"><label for="telefonePerfil">WhatsApp</label><input id="telefonePerfil" required placeholder="(00) 00000-0000"></div>
+        <div class="field"><label for="modeloPerfil">Modelo do carro</label><input id="modeloPerfil" placeholder="Ex.: Honda Civic"></div>
+        <div class="field"><label for="placaPerfil">Placa</label><input id="placaPerfil" placeholder="ABC-1234"></div>
+        <div class="field"><label for="cidadePerfil">Cidade</label><input id="cidadePerfil" placeholder="Sua cidade"></div>
+      </div>
+      <div class="form-action"><button class="btn" type="submit">Salvar perfil</button></div>
+      <p class="hint">Seus dados serão usados para facilitar seu atendimento.</p>
+    </form>
+    <div class="notice" id="profileNotice" role="status"></div>
+  </div>
+</section>
+
+<section class="page" id="login">
+  <div class="content">
+    <form class="form-panel login-panel" id="loginForm">
+      <h2>Faça seu login</h2>
+      <div class="field"><label for="emailLogin">Nome de usuário ou e-mail</label><input id="emailLogin" required placeholder="Seu e-mail"></div>
+      <div class="field"><label for="senhaLogin">Senha</label><input id="senhaLogin" type="password" required placeholder="Sua senha"></div>
+      <div class="field"><label for="nomeLogin">Seu nome</label><input id="nomeLogin" required placeholder="Seu nome"></div>
+      <div class="field"><label for="whatsLogin">WhatsApp</label><input id="whatsLogin" required placeholder="Seu WhatsApp"></div>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="hint">Não possui perfil? <a href="#" data-go="perfil">Acesse a página Perfil.</a></p>
+    </form>
+    <div class="notice" id="loginNotice" role="status"></div>
+  </div>
+</section>
+</main>
+
+<div class="backend-links"><a href="/clientes/novo">Cadastro de cliente</a><a href="/clientes/listar">Clientes</a><a href="/veiculos/novo">Cadastrar veículo</a><a href="/agendamentos/novo">Agendar serviço</a><a href="/agendamentos/listar">Agendamentos</a></div>
+<footer class="footer"><strong>TURBO PLUS</strong><span>Oficina automotiva • Atendimento organizado</span><span>© 2026 Turbo Plus</span></footer>
+
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

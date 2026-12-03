@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Arial:wght@400;500;600;700&display=swap');
+:root{--blue:#2047c4;--blue2:#142b86;--teal:#69b5b4;--ink:#101827;--muted:#667085;--paper:#f5f5f6;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#e8e9ec;color:#172033;min-height:100vh}
+button,input,select{font:inherit}
+button,a{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.site-header{height:64px;background:linear-gradient(100deg,var(--blue2),var(--blue));color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5%;box-shadow:0 3px 12px #142b8633;position:sticky;top:0;z-index:10}
+.brand{font-size:19px;font-weight:800;letter-spacing:.3px}
+.nav{display:flex;gap:8px;align-items:center}
+.nav button{border:0;color:#eaf0ff;background:transparent;padding:10px 15px;border-radius:6px;font-size:13px}
+.nav button.active,.nav button:hover{background:#ffffff25;color:#fff}
+.user-icon{width:32px;height:32px;border-radius:50%;background:#fff;color:#233b9c;display:grid;place-items:center;margin-left:12px;border:2px solid #dce5ff;overflow:hidden;padding:0}
+.user-icon svg{width:19px;height:19px;display:block}
+.carousel{height:330px;position:relative;overflow:hidden;background:#07111b}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .65s ease;background-size:cover;background-position:center}
+.slide.active{opacity:1}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050b14ed 0%,#07111bcc 48%,#07111b22 100%)}
+.slide-copy{position:absolute;z-index:1;left:8%;top:50%;transform:translateY(-50%);max-width:440px;color:#fff}
+.slide-copy .kicker{font-size:11px;color:#70a2ff;font-weight:bold;letter-spacing:1.3px;text-transform:uppercase}
+.slide-copy h1{font-size:clamp(30px,4vw,46px);line-height:1.04;margin:12px 0}
+.slide-copy p{font-size:14px;line-height:1.55;color:#e1e5ee;max-width:350px}
+.carousel-control{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:36px;height:36px;border:1px solid #ffffff88;border-radius:50%;background:#10182799;color:white;font-size:20px}
+.carousel-control.prev{left:18px}.carousel-control.next{right:18px}
+.carousel-dots{position:absolute;z-index:3;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.carousel-dots button{width:8px;height:8px;border:0;border-radius:20px;background:#ffffff88;padding:0}
+.carousel-dots button.active{width:23px;background:#fff}
+main{min-height:calc(100vh - 122px)}
+.page{display:none;min-height:calc(100vh - 122px);background:var(--paper);animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+.footer{height:58px;background:linear-gradient(100deg,var(--blue2),var(--blue));color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5%;font-size:11px}
+.footer strong{font-size:13px}
+.btn{border:0;border-radius:5px;padding:11px 21px;font-weight:700;font-size:12px;background:var(--blue2);color:#fff;transition:.2s}
+.btn:hover{background:#0d1f68;transform:translateY(-1px)}
+.btn-light{background:#fff;color:#17348f;margin-top:18px}
+.welcome{text-align:center;padding:24px 5% 36px}
+.welcome h2{font-size:21px;color:#242b3a;margin-bottom:6px}
+.sub{font-size:12px;color:#697386}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:850px;margin:22px auto 0}
+.quick-card{background:#fff;border:1px solid #e6e8ed;border-radius:6px;padding:20px 12px;box-shadow:0 3px 12px #18264a0a}
+.quick-card .ico{font-size:27px;color:var(--blue2);margin-bottom:9px}
+.quick-card h3{font-size:13px;margin-bottom:6px}
+.quick-card p{font-size:11px;color:#697386}
+.content{max-width:1000px;margin:auto;padding:38px 5% 48px;text-align:center}
+.content h1{font-size:24px;margin-bottom:7px;color:#20283a}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 20px}
+.service-card{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:22px 14px;min-height:132px}
+.service-card .ico{font-size:27px;color:var(--blue2);margin-bottom:10px}
+.service-card h3{font-size:13px;margin-bottom:7px}
+.service-card p{font-size:11px;color:#697386;line-height:1.45}
+.form-panel{background:var(--teal);max-width:740px;margin:22px auto 0;padding:20px 24px;border-radius:6px;text-align:left;color:#fff}
+.form-panel h2{text-align:center;font-size:17px;color:#17323d;margin-bottom:17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:10px;font-weight:bold;color:#eaffff}
+.field input,.field select{width:100%;border:1px solid #d7e0e4;border-radius:3px;background:#fff;padding:9px 10px;font-size:11px;color:#273449;outline:none}
+.field input:focus,.field select:focus{border-color:var(--blue2);box-shadow:0 0 0 2px #142b8622}
+.form-action{text-align:center;margin-top:15px}
+.form-action .btn{min-width:175px}
+.hint{text-align:center;font-size:10px;color:#e8ffff;margin-top:10px}
+.profile-panel{max-width:590px}
+.profile-panel h2{margin-bottom:5px}
+.profile-panel .form-grid{gap:12px}
+.profile-panel .wide{grid-column:1/-1}
+.login-panel{max-width:390px;padding:25px 28px}
+.login-panel .field{margin-bottom:10px}
+.login-panel .btn{width:100%;margin-top:7px}
+.login-panel .hint a{text-decoration:underline;font-weight:bold;color:white}
+.notice{font-size:12px;padding:10px 12px;border-radius:4px;background:#e8f5f3;color:#185e5b;margin:12px auto 0;max-width:740px;display:none}
+@media(max-width:650px){
+ .site-header{height:auto;min-height:62px;padding:12px 4%;gap:10px;flex-wrap:wrap}
+ .brand{font-size:17px}.nav{order:3;width:100%;justify-content:center;gap:2px}.nav button{padding:9px 12px;font-size:12px}
+ .user-icon{margin-left:auto}.carousel{height:360px}.slide-copy{left:7%;right:12%}
+ .quick-grid{grid-template-columns:1fr;max-width:390px}.welcome{padding-top:25px}
+ .service-grid{grid-template-columns:1fr;gap:10px}.service-card{min-height:auto;padding:17px}
+ .content{padding:30px 5%}.form-panel{padding:18px 15px}.form-grid{grid-template-columns:1fr;gap:10px}
+ .profile-panel .wide{grid-column:auto}.footer{padding:0 4%;font-size:9px}.footer strong{font-size:11px}
+}
+.backend-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:18px;background:#eef1f7}.backend-links a{background:#2047c4;color:white;padding:9px 13px;border-radius:5px;font-size:12px;font-weight:bold;text-decoration:none}.backend-links a:hover{background:#142b86}

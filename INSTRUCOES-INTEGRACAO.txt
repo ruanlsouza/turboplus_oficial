@@ -1,0 +1,24 @@
+TURBOPLUS 2.0 - FRONT-END + BACK-END INTEGRADOS
+
+O projeto Spring Boot original foi preservado.
+O front-end do arquivo turbo.zip foi incorporado:
+- index.html -> src/main/resources/templates/index.html
+- CSS -> src/main/resources/static/css/style.css
+- JavaScript -> src/main/resources/static/js/script.js
+
+Também foram criadas páginas Thymeleaf para as rotas já existentes:
+cadastro.html, clientes.html, veiculos.html, lista-veiculos.html,
+agendamento.html e agendamentos.html.
+
+Antes de executar:
+1. Confira usuário e senha do MySQL em src/main/resources/application.properties.
+2. O servidor está configurado na porta 81.
+3. Abra a pasta turboplus2.0 no IntelliJ ou VS Code.
+4. Atualize o Maven e execute TurboplusApplication.java.
+5. Acesse http://localhost:81
+
+Observação:
+O layout da página inicial foi incorporado. Os formulários demonstrativos originais
+de perfil/login/agendamento da página inicial ainda não foram conectados à persistência.
+Para gravar dados no banco, use os formulários Thymeleaf nos links de backend da página inicial.
+O sistema ainda não implementa autenticação real.
