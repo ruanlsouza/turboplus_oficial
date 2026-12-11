@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Veículos | Turbo Plus</title>
+
+    <link rel="icon" type="image/png" th:href="@{/img/favicon.jpg}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/admin/base.css}">
+    <link rel="stylesheet" th:href="@{/css/admin/pages.css}">
+
+    <style>
+        .vehicles-content {
+            width: 100%;
+            max-width: none;
+            padding: 26px;
+        }
+
+        .vehicles-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .vehicles-header h2 {
+            font-weight: 750;
+            margin-bottom: 5px;
+        }
+
+        .vehicles-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .summary-card {
+            background: #fff;
+            border: 1px solid #e9edf2;
+            border-radius: 14px;
+            padding: 21px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .summary-card h3 {
+            font-size: 27px;
+            font-weight: 750;
+            margin: 7px 0 3px;
+        }
+
+        .summary-card p {
+            color: #748094;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .summary-icon {
+            width: 47px;
+            height: 47px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            background: #e8f1ff;
+            color: #2563eb;
+            flex-shrink: 0;
+        }
+
+        .vehicles-panel {
+            background: #fff;
+            border: 1px solid #e9edf2;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .vehicles-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .vehicles-search {
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .vehicles-table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        .vehicles-table th {
+            background: #f8fafc;
+            color: #778397;
+            font-size: 12px;
+            text-transform: uppercase;
+            padding: 14px 12px;
+            white-space: nowrap;
+        }
+
+        .vehicles-table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .vehicle-name {
+            font-weight: 700;
+            color: #263246;
+        }
+
+        .vehicle-plate {
+            display: inline-block;
+            background: #edf2f8;
+            color: #334155;
+            border-radius: 6px;
+            padding: 5px 9px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .vehicle-value {
+            font-weight: 700;
+            color: #16834b;
+            white-space: nowrap;
+        }
+
+        .vehicle-owner {
+            font-weight: 600;
+        }
+
+        .vehicle-empty {
+            text-align: center;
+            padding: 45px 15px;
+            color: #7b8798;
+        }
+
+        .vehicle-empty i {
+            font-size: 35px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 800px) {
+            .vehicles-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .vehicles-content {
+                padding: 16px;
+            }
+
+            .vehicles-search {
+                max-width: 100%;
+            }
+        }
+        .vehicle-link,
+        .client-link {
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .vehicle-link {
+            color: #263246;
+            font-weight: 700;
+        }
+
+        .client-link {
+            color: #3158b8;
+            font-weight: 600;
+        }
+
+        .vehicle-link:hover,
+        .client-link:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- MENU LATERAL -->
+    <div th:replace="~{admin/fragments/menu-admin :: menuAdmin}"></div>
+
+    <main class="admin-main">
+
+        <!-- CABEÇALHO -->
+        <header class="admin-topbar">
+            <div>
+                <h5>Veículos</h5>
+                <small class="text-secondary">
+                    Administração / Veículos cadastrados
+                </small>
+            </div>
+
+            <div class="admin-user">
+                <div class="text-end">
+                    <strong class="d-block">Administrador</strong>
+                    <small class="text-secondary">
+                        admin@turboplus.com.br
+                    </small>
+                </div>
+
+                <div class="admin-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content vehicles-content">
+
+            <!-- TÍTULO -->
+            <div class="vehicles-header">
+                <div>
+                    <h2>Veículos cadastrados</h2>
+                    <p class="text-secondary mb-0">
+                        Consulte os veículos, seus proprietários e o histórico de atendimentos.
+                    </p>
+                </div>
+
+                <a th:href="@{/veiculos/novo}"
+                   class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Cadastrar veículo
+                </a>
+            </div>
+
+            <!-- RESUMO -->
+            <section class="vehicles-summary">
+
+                <div class="summary-card">
+                    <div>
+                        <p>Total de veículos</p>
+                        <h3 th:text="${totalVeiculos}">0</h3>
+                        <small class="text-secondary">Cadastrados na oficina</small>
+                    </div>
+
+                    <div class="summary-icon">
+                        <i class="bi bi-car-front-fill"></i>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div>
+                        <p>Total de atendimentos</p>
+                        <h3 th:text="${totalAtendimentosVeiculos}">0</h3>
+                        <small class="text-secondary">Serviços concluídos</small>
+                    </div>
+
+                    <div class="summary-icon"
+                         style="background:#e5f8ef;color:#159957;">
+                        <i class="bi bi-tools"></i>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div>
+                        <p>Veículos cadastrados</p>
+                        <h3 th:text="${totalVeiculos}">0</h3>
+                        <small class="text-secondary">Na base de dados</small>
+                    </div>
+
+                    <div class="summary-icon"
+                         style="background:#fff2e3;color:#e58a20;">
+                        <i class="bi bi-speedometer2"></i>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TABELA -->
+            <section class="vehicles-panel">
+
+                <div class="vehicles-tools">
+                    <div>
+                        <h5 class="fw-bold mb-1">Todos os veículos</h5>
+                        <small class="text-secondary">
+                            Histórico individual de cada veículo.
+                        </small>
+                    </div>
+
+                    <div class="vehicles-search">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-search"></i>
+                            </span>
+
+                            <input type="text"
+                                   id="pesquisaVeiculo"
+                                   class="form-control"
+                                   placeholder="Buscar por veículo, placa ou cliente...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="vehicles-table">
+
+                        <thead>
+                        <tr>
+                            <th>Veículo</th>
+                            <th>Placa</th>
+                            <th>Ano</th>
+                            <th>Cliente</th>
+                            <th>Atendimentos</th>
+                            <th>Total gasto</th>
+                            <th>Último atendimento</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="listaVeiculos">
+
+                        <tr th:each="veiculo : ${veiculos}"
+                            class="linha-veiculo">
+
+                            <td>
+                                <a th:href="@{/admin/clientes/{id}/detalhes(id=${veiculo.cliente.id})}"
+                                   class="vehicle-name vehicle-link"
+                                   th:text="${veiculo.marca + ' ' + veiculo.modelo}">
+                                    Marca Modelo
+                                </a>
+                            </td>
+
+                            <td>
+                                <span class="vehicle-plate"
+                                      th:text="${veiculo.placa}">
+                                    ABC-1234
+                                </span>
+                            </td>
+
+                            <td th:text="${veiculo.ano}">
+                                2026
+                            </td>
+
+                            <td>
+                                <a th:if="${veiculo.cliente != null}"
+                                   th:href="@{/admin/clientes/{id}/detalhes(id=${veiculo.cliente.id})}"
+                                   class="vehicle-owner client-link"
+                                   th:text="${veiculo.cliente.nome}">
+                                    Cliente
+                                </a>
+
+                                <span th:if="${veiculo.cliente == null}" class="text-secondary">
+                                    Não informado
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong th:text="${atendimentosPorVeiculo[veiculo.id]}">
+                                    0
+                                </strong>
+                            </td>
+
+                            <td>
+                                <span class="vehicle-value"
+                                      th:text="${#numbers.formatCurrency(gastosPorVeiculo[veiculo.id])}">
+                                    R$ 0,00
+                                </span>
+                            </td>
+
+                            <td>
+                                <span th:if="${ultimoAtendimentoPorVeiculo[veiculo.id] != null}"
+                                      th:text="${#temporals.format(ultimoAtendimentoPorVeiculo[veiculo.id], 'dd/MM/yyyy HH:mm')}">
+                                    00/00/0000
+                                </span>
+
+                                <span th:if="${ultimoAtendimentoPorVeiculo[veiculo.id] == null}"
+                                      class="text-secondary">
+                                    Nenhum atendimento
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(veiculos)}">
+                            <td colspan="7">
+                                <div class="vehicle-empty">
+                                    <i class="bi bi-car-front"></i>
+                                    <strong>Nenhum veículo cadastrado</strong>
+                                    <p class="mb-0">
+                                        Os veículos cadastrados aparecerão aqui.
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div id="semResultado"
+                         class="vehicle-empty d-none">
+                        <i class="bi bi-search"></i>
+                        Nenhum veículo encontrado para essa pesquisa.
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- RODAPÉ -->
+        <div th:replace="~{admin/fragments/footer-admin :: footerAdmin}"></div>
+
+    </main>
+
+</div>
+
+<script th:src="@{/js/admin/auth.js}"></script>
+
+<script>
+    protegerPaginaAdmin();
+
+    const pesquisa = document.getElementById("pesquisaVeiculo");
+    const linhas = document.querySelectorAll(".linha-veiculo");
+    const semResultado = document.getElementById("semResultado");
+
+    pesquisa.addEventListener("input", function () {
+
+        const termo = this.value.toLowerCase().trim();
+        let encontrados = 0;
+
+        linhas.forEach(linha => {
+
+            const conteudo = linha.textContent.toLowerCase();
+            const corresponde = conteudo.includes(termo);
+
+            linha.style.display = corresponde ? "" : "none";
+
+            if (corresponde) {
+                encontrados++;
+            }
+        });
+
+        semResultado.classList.toggle(
+            "d-none",
+            encontrados > 0 || linhas.length === 0
+        );
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

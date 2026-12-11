@@ -1,114 +1,637 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR"
+      xmlns:th="http://www.thymeleaf.org">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Turbo Plus — oficina automotiva, revisão, alinhamento e diagnóstico.">
-<title>Turbo Plus | Oficina Automotiva</title>
-<link rel="stylesheet" th:href="@{/css/style.css}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" th:href="@{/img/favicon.jpg}">
+
+  <meta name="description"
+        content="Turbo Plus - Oficina automotiva especializada em manutenção, revisão e diagnóstico veicular.">
+
+  <title>Turbo Plus | Oficina Automotiva</title>
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <!-- BOOTSTRAP ICONS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+  <!-- FONTE -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
 </head>
+
 <body>
-<header class="site-header">
-  <a class="brand" href="#" aria-label="Turbo Plus início">TURBO PLUS</a>
-  <nav class="nav" aria-label="Navegação principal">
-    <button class="active" data-page="inicio">Início</button>
-    <button data-page="servicos">Serviços</button>
-    <button data-page="perfil">Perfil</button>
-    <button data-page="login">Login</button>
-  </nav>
-  <button class="user-icon" type="button" data-go="perfil" aria-label="Abrir perfil">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="currentColor"/><path d="M4.8 20c.5-4 3.1-6.1 7.2-6.1s6.7 2.1 7.2 6.1" fill="currentColor"/></svg>
-  </button>
-</header>
 
-<main>
-<section class="page active" id="inicio">
-  <div class="carousel" aria-label="Destaques da Turbo Plus">
-    <article class="slide active" style="background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85')">
-      <div class="slide-copy"><div class="kicker">TURBO PLUS</div><h1>Desempenho que<br>impressiona.</h1><p>Serviços automotivos com qualidade, organização e atendimento pensado para você.</p><button class="btn btn-light" data-go="servicos">Ver serviços</button></div>
-    </article>
-    <article class="slide" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85')">
-      <div class="slide-copy"><div class="kicker">CUIDADO COMPLETO</div><h1>Seu carro em<br>boas mãos.</h1><p>Manutenção e atenção aos detalhes para você dirigir com mais tranquilidade.</p><button class="btn btn-light" data-go="servicos">Conhecer serviços</button></div>
-    </article>
-    <article class="slide" style="background-image:url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1800&q=85')">
-      <div class="slide-copy"><div class="kicker">ATENDIMENTO TURBO PLUS</div><h1>Qualidade em<br>cada detalhe.</h1><p>Agende seu atendimento e conte com uma equipe pronta para ajudar.</p><button class="btn btn-light" data-go="servicos">Agendar agora</button></div>
-    </article>
-    <button class="carousel-control prev" id="prevSlide" aria-label="Imagem anterior">‹</button>
-    <button class="carousel-control next" id="nextSlide" aria-label="Próxima imagem">›</button>
-    <div class="carousel-dots"><button class="active" data-slide="0" aria-label="Slide 1"></button><button data-slide="1" aria-label="Slide 2"></button><button data-slide="2" aria-label="Slide 3"></button></div>
-  </div>
-  <div class="welcome">
-    <h2>Bem-vindo à Turbo Plus</h2>
-    <p class="sub">Use a navegação acima para acessar cada página.</p>
-    <div class="quick-grid">
-      <article class="quick-card"><div class="ico">🔧</div><h3>Serviços</h3><p>Veja os serviços disponíveis.</p></article>
-      <article class="quick-card"><div class="ico">👤</div><h3>Perfil</h3><p>Cadastre seus dados pessoais.</p></article>
-      <article class="quick-card"><div class="ico">▦</div><h3>Agendamento</h3><p>Solicite seu atendimento.</p></article>
+<!-- MENU -->
+<div th:replace="~{fragments/menu :: menu}"></div>
+
+
+<!-- ================================== -->
+<!-- BANNER PRINCIPAL -->
+<!-- ================================== -->
+
+<section id="inicio" class="hero-section">
+
+  <div id="carouselTurbo"
+       class="carousel slide carousel-fade"
+       data-bs-ride="carousel"
+       data-bs-interval="5500">
+
+    <!-- INDICADORES -->
+    <div class="carousel-indicators">
+
+      <button type="button"
+              data-bs-target="#carouselTurbo"
+              data-bs-slide-to="0"
+              class="active"
+              aria-current="true"
+              aria-label="Slide 1">
+      </button>
+
+      <button type="button"
+              data-bs-target="#carouselTurbo"
+              data-bs-slide-to="1"
+              aria-label="Slide 2">
+      </button>
+
+      <button type="button"
+              data-bs-target="#carouselTurbo"
+              data-bs-slide-to="2"
+              aria-label="Slide 3">
+      </button>
+
     </div>
-  </div>
-</section>
 
-<section class="page" id="servicos">
-  <div class="content">
-    <h1>Serviços</h1><p class="sub">Escolha o serviço que você precisa.</p>
-    <div class="service-grid">
-      <article class="service-card"><div class="ico">🔧</div><h3>Revisão completa</h3><p>Verificação dos principais componentes do veículo.</p></article>
-      <article class="service-card"><div class="ico">◉</div><h3>Alinhamento</h3><p>Mais estabilidade e conforto para dirigir.</p></article>
-      <article class="service-card"><div class="ico">⚙</div><h3>Diagnóstico</h3><p>Análise para identificar possíveis falhas.</p></article>
+
+    <div class="carousel-inner">
+
+      <!-- SLIDE 1 -->
+      <div class="carousel-item active">
+
+        <img th:src="@{/img/banner3.jpg}"
+             class="hero-image"
+             alt="Automóvel em destaque">
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-container">
+
+          <div class="hero-content">
+
+                        <span class="hero-tag">
+                            <i class="bi bi-stars"></i>
+                            TURBO PLUS
+                        </span>
+
+            <h1>
+              Desempenho que
+              <span>impressiona.</span>
+            </h1>
+
+            <p>
+              Cuidado, qualidade e atenção em cada detalhe.
+              Sua oficina de confiança para manter seu
+              veículo sempre em boas condições.
+            </p>
+
+            <div class="hero-buttons">
+
+              <a href="#servicos" class="btn-main">
+                Conhecer serviços
+                <i class="bi bi-arrow-right"></i>
+              </a>
+
+              <a href="#sobre" class="btn-outline-main">
+                Conheça a oficina
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SLIDE 2 -->
+      <div class="carousel-item">
+
+        <img th:src="@{/img/banner2.jpg}"
+             class="hero-image"
+             alt="Manutenção automotiva">
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-container">
+
+          <div class="hero-content">
+
+                        <span class="hero-tag">
+                            <i class="bi bi-gear-fill"></i>
+                            CUIDADO AUTOMOTIVO
+                        </span>
+
+            <h1>
+              Seu carro em
+              <span>boas mãos.</span>
+            </h1>
+
+            <p>
+              Manutenção e acompanhamento para oferecer
+              mais tranquilidade e segurança em seus trajetos.
+            </p>
+
+            <div class="hero-buttons">
+
+              <a href="#servicos" class="btn-main">
+                Nossos serviços
+                <i class="bi bi-arrow-right"></i>
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SLIDE 3 -->
+      <div class="carousel-item">
+
+        <img th:src="@{/img/banner1.jpg}"
+             class="hero-image"
+             alt="Profissional trabalhando em uma oficina">
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-container">
+
+          <div class="hero-content">
+
+                        <span class="hero-tag">
+                            <i class="bi bi-tools"></i>
+                            TURBO PLUS
+                        </span>
+
+            <h1>
+              Qualidade em
+              <span>cada detalhe.</span>
+            </h1>
+
+            <p>
+              Conte com uma oficina preparada para cuidar
+              do seu veículo com dedicação e profissionalismo.
+            </p>
+
+            <div class="hero-buttons">
+
+              <a href="#contato" class="btn-main">
+                Fale conosco
+                <i class="bi bi-arrow-right"></i>
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
     </div>
-    <form class="form-panel" id="bookingForm">
-      <h2>Agendamento</h2>
-      <div class="form-grid">
-        <div class="field"><label for="nomeAg">Nome</label><input id="nomeAg" required placeholder="Seu nome"></div>
-        <div class="field"><label for="whatsAg">WhatsApp</label><input id="whatsAg" required placeholder="Seu WhatsApp"></div>
-        <div class="field"><label for="servicoAg">Serviço</label><select id="servicoAg" required><option value="">Selecione</option><option>Revisão completa</option><option>Alinhamento</option><option>Diagnóstico</option></select></div>
-        <div class="field"><label for="dataAg">Data</label><input id="dataAg" type="date" required></div>
+
+
+    <!-- CONTROLES -->
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#carouselTurbo"
+            data-bs-slide="prev">
+
+      <span class="carousel-control-prev-icon"></span>
+
+      <span class="visually-hidden">Anterior</span>
+
+    </button>
+
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#carouselTurbo"
+            data-bs-slide="next">
+
+      <span class="carousel-control-next-icon"></span>
+
+      <span class="visually-hidden">Próximo</span>
+
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- ================================== -->
+<!-- APRESENTAÇÃO -->
+<!-- ================================== -->
+
+<section id="sobre" class="about-section">
+
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6">
+
+        <div class="about-image">
+
+          <img th:src="@{/img/oficina.webp}"
+               alt="Interior de oficina automotiva">
+
+          <div class="about-image-label">
+
+            <i class="bi bi-wrench-adjustable"></i>
+
+            <div>
+              <strong>TURBO PLUS</strong>
+              <small>Excelência automotiva</small>
+            </div>
+
+          </div>
+
+        </div>
+
       </div>
-      <div class="form-action"><button class="btn" type="submit">Confirmar</button></div>
-      <p class="hint">Sua solicitação será enviada para análise da equipe.</p>
-    </form>
-    <div class="notice" id="bookingNotice" role="status"></div>
-  </div>
-</section>
 
-<section class="page" id="perfil">
-  <div class="content">
-    <h1>Seu perfil</h1><p class="sub">Preencha seus dados para facilitar seu atendimento.</p>
-    <form class="form-panel profile-panel" id="profileForm">
-      <h2>Seu perfil</h2>
-      <div class="form-grid">
-        <div class="field wide"><label for="nomePerfil">Nome completo</label><input id="nomePerfil" required placeholder="Digite seu nome"></div>
-        <div class="field"><label for="telefonePerfil">WhatsApp</label><input id="telefonePerfil" required placeholder="(00) 00000-0000"></div>
-        <div class="field"><label for="modeloPerfil">Modelo do carro</label><input id="modeloPerfil" placeholder="Ex.: Honda Civic"></div>
-        <div class="field"><label for="placaPerfil">Placa</label><input id="placaPerfil" placeholder="ABC-1234"></div>
-        <div class="field"><label for="cidadePerfil">Cidade</label><input id="cidadePerfil" placeholder="Sua cidade"></div>
+
+      <div class="col-lg-6">
+
+                <span class="section-tag">
+                    SOBRE A OFICINA
+                </span>
+
+        <h2 class="section-title">
+          Cuidar do seu veículo é a nossa prioridade.
+        </h2>
+
+        <p class="section-description">
+          A Turbo Plus é uma oficina automotiva dedicada
+          à manutenção e aos cuidados com veículos.
+
+          Nosso objetivo é oferecer um atendimento organizado,
+          serviços de qualidade e atenção às necessidades
+          de cada cliente.
+        </p>
+
+        <div class="about-feature">
+
+          <i class="bi bi-check-circle-fill"></i>
+
+          <span>
+                        Atenção aos detalhes em cada atendimento.
+                    </span>
+
+        </div>
+
+        <div class="about-feature">
+
+          <i class="bi bi-check-circle-fill"></i>
+
+          <span>
+                        Organização e compromisso com o cliente.
+                    </span>
+
+        </div>
+
+        <div class="about-feature">
+
+          <i class="bi bi-check-circle-fill"></i>
+
+          <span>
+                        Cuidado e dedicação com seu veículo.
+                    </span>
+
+        </div>
+
+        <a href="#servicos" class="btn-about">
+          Conheça nossos serviços
+          <i class="bi bi-arrow-right"></i>
+        </a>
+
       </div>
-      <div class="form-action"><button class="btn" type="submit">Salvar perfil</button></div>
-      <p class="hint">Seus dados serão usados para facilitar seu atendimento.</p>
-    </form>
-    <div class="notice" id="profileNotice" role="status"></div>
+
+    </div>
+
   </div>
+
 </section>
 
-<section class="page" id="login">
-  <div class="content">
-    <form class="form-panel login-panel" id="loginForm">
-      <h2>Faça seu login</h2>
-      <div class="field"><label for="emailLogin">Nome de usuário ou e-mail</label><input id="emailLogin" required placeholder="Seu e-mail"></div>
-      <div class="field"><label for="senhaLogin">Senha</label><input id="senhaLogin" type="password" required placeholder="Sua senha"></div>
-      <div class="field"><label for="nomeLogin">Seu nome</label><input id="nomeLogin" required placeholder="Seu nome"></div>
-      <div class="field"><label for="whatsLogin">WhatsApp</label><input id="whatsLogin" required placeholder="Seu WhatsApp"></div>
-      <button class="btn" type="submit">Entrar</button>
-      <p class="hint">Não possui perfil? <a href="#" data-go="perfil">Acesse a página Perfil.</a></p>
-    </form>
-    <div class="notice" id="loginNotice" role="status"></div>
+
+<!-- ================================== -->
+<!-- SERVIÇOS -->
+<!-- ================================== -->
+
+<section id="servicos" class="services-section">
+
+  <div class="container">
+
+    <div class="section-heading text-center">
+
+            <span class="section-tag">
+                O QUE FAZEMOS
+            </span>
+
+      <h2 class="section-title">
+        Nossos serviços
+      </h2>
+
+      <p class="section-description mx-auto">
+        Soluções automotivas para cuidar do seu veículo
+        e proporcionar uma experiência de atendimento completa.
+      </p>
+
+    </div>
+
+
+    <div class="row g-4 mt-3">
+
+      <!-- SERVIÇO 1 -->
+      <div class="col-md-6 col-lg-4">
+
+        <article class="service-card">
+
+          <div class="service-image">
+
+            <img th:src="@{/img/servico1.jpg}"
+                 alt="Revisão automotiva">
+
+            <span class="service-number">01</span>
+
+          </div>
+
+          <div class="service-content">
+
+            <div class="service-icon">
+              <i class="bi bi-tools"></i>
+            </div>
+
+            <h3>Revisão completa</h3>
+
+            <p>
+              Verificação dos principais componentes
+              do veículo, buscando identificar
+              necessidades de manutenção.
+            </p>
+
+            <a href="#contato" class="service-link">
+              Tenho interesse
+              <i class="bi bi-arrow-right"></i>
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- SERVIÇO 2 -->
+      <div class="col-md-6 col-lg-4">
+
+        <article class="service-card">
+
+          <div class="service-image">
+
+            <img  th:src="@{/img/servico2.jpg}"
+                 alt="Alinhamento de veículo">
+
+            <span class="service-number">02</span>
+
+          </div>
+
+          <div class="service-content">
+
+            <div class="service-icon">
+              <i class="bi bi-compass-fill"></i>
+            </div>
+
+            <h3>Alinhamento</h3>
+
+            <p>
+              Serviço voltado ao alinhamento das rodas,
+              contribuindo para a estabilidade
+              e o comportamento do veículo.
+            </p>
+
+            <a href="#contato" class="service-link">
+              Tenho interesse
+              <i class="bi bi-arrow-right"></i>
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- SERVIÇO 3 -->
+      <div class="col-md-6 col-lg-4">
+
+        <article class="service-card">
+
+          <div class="service-image">
+
+            <img  th:src="@{/img/servico3.jpg}"
+                 alt="Diagnóstico automotivo">
+
+            <span class="service-number">03</span>
+
+          </div>
+
+          <div class="service-content">
+
+            <div class="service-icon">
+              <i class="bi bi-cpu-fill"></i>
+            </div>
+
+            <h3>Diagnóstico</h3>
+
+            <p>
+              Análise do veículo para auxiliar
+              na identificação de possíveis falhas
+              e necessidades de reparo.
+            </p>
+
+            <a href="#contato" class="service-link">
+              Tenho interesse
+              <i class="bi bi-arrow-right"></i>
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
   </div>
+
 </section>
-</main>
 
-<div class="backend-links"><a href="/clientes/novo">Cadastro de cliente</a><a href="/clientes/listar">Clientes</a><a href="/veiculos/novo">Cadastrar veículo</a><a href="/agendamentos/novo">Agendar serviço</a><a href="/agendamentos/listar">Agendamentos</a></div>
-<footer class="footer"><strong>TURBO PLUS</strong><span>Oficina automotiva • Atendimento organizado</span><span>© 2026 Turbo Plus</span></footer>
 
-<script th:src="@{/js/script.js}"></script>
+<!-- ================================== -->
+<!-- DIFERENCIAIS -->
+<!-- ================================== -->
+
+<section class="features-section">
+
+  <div class="container">
+
+    <div class="text-center mb-5">
+
+            <span class="section-tag">
+                NOSSO COMPROMISSO
+            </span>
+
+      <h2 class="section-title">
+        Por que escolher a Turbo Plus?
+      </h2>
+
+    </div>
+
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+
+        <div class="feature-card">
+
+          <i class="bi bi-shield-check"></i>
+
+          <h4>Confiança</h4>
+
+          <p>
+            Cuidado e responsabilidade em cada
+            serviço realizado.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-md-4">
+
+        <div class="feature-card">
+
+          <i class="bi bi-gear-wide-connected"></i>
+
+          <h4>Qualidade</h4>
+
+          <p>
+            Atenção aos procedimentos e às
+            necessidades do seu veículo.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-md-4">
+
+        <div class="feature-card">
+
+          <i class="bi bi-clock-history"></i>
+
+          <h4>Organização</h4>
+
+          <p>
+            Atendimento organizado para
+            proporcionar mais praticidade.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ================================== -->
+<!-- CHAMADA FINAL -->
+<!-- ================================== -->
+
+<section id="contato" class="contact-section">
+
+  <div class="container">
+
+    <div class="contact-box">
+
+      <div>
+
+                <span class="contact-tag">
+                    TURBO PLUS
+                </span>
+
+        <h2>
+          Seu veículo merece
+          <span>o melhor cuidado.</span>
+        </h2>
+
+        <p>
+          Entre em contato e conheça nossos serviços.
+          Estamos prontos para atender você.
+        </p>
+
+      </div>
+
+      <a href="https://wa.me/5500000000000"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn-contact">
+
+        <i class="bi bi-whatsapp"></i>
+        Fale conosco
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/script2.js}"></script>
+
 </body>
 </html>

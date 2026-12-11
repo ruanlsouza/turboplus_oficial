@@ -1,0 +1,71 @@
+
+<aside th:fragment="menuAdmin" class="admin-sidebar">
+
+    <!-- IDENTIDADE VISUAL -->
+    <div class="admin-brand">
+
+        <div class="admin-brand-icon">
+            <i class="bi bi-speedometer2"></i>
+        </div>
+
+        <div class="admin-brand-text">
+            <h2>TURBO <span>PLUS</span></h2>
+            <p>GESTÃO ADMINISTRATIVA</p>
+        </div>
+
+    </div>
+
+    <!-- MENU -->
+    <nav class="admin-nav">
+
+        <span class="nav-separator">PRINCIPAL</span>
+
+        <a th:href="@{/admin/dashboard}"
+           th:classappend="${paginaAtual == 'dashboard'} ? 'active' : ''">
+
+            <i class="bi bi-grid-1x2"></i>
+            <span>Dashboard</span>
+
+        </a>
+
+        <span class="nav-separator">GERENCIAMENTO</span>
+
+        <a th:href="@{/admin/clientes/listar}"
+           th:classappend="${paginaAtual == 'clientes'} ? 'active' : ''">
+
+            <i class="bi bi-person-lines-fill"></i>
+            <span>Clientes</span>
+
+        </a>
+
+        <a th:href="@{/veiculos/listar}"
+           th:classappend="${paginaAtual == 'veiculos'} ? 'active' : ''">
+
+            <i class="bi bi-car-front-fill"></i>
+            <span>Veículos</span>
+
+        </a>
+
+        <a th:href="@{/admin/agendamentos/listar}"
+           th:classappend="${paginaAtual == 'agendamentos'} ? 'active' : ''">
+
+            <i class="bi bi-calendar-check"></i>
+            <span>Agendamentos</span>
+
+        </a>
+
+        <!-- SISTEMA -->
+        <span class="nav-separator">SISTEMA</span>
+
+        <a href="#"
+           onclick="sairAdmin(); return false;"
+           class="logout-link">
+
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Sair do painel</span>
+
+        </a>
+
+    </nav>
+
+</aside>

@@ -1,0 +1,942 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Agendamentos | Turbo Plus</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/admin/base.css}">
+    <link rel="stylesheet" th:href="@{/css/admin/pages.css}">
+
+    <style>
+        .appointments-content {
+            width: 100%;
+            max-width: none;
+            padding: 26px;
+        }
+
+        .appointments-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .appointments-heading h2 {
+            font-size: 25px;
+            font-weight: 750;
+            color: #263247;
+            margin-bottom: 5px;
+        }
+
+        .appointments-heading p {
+            color: #8992a0;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .appointments-heading .btn {
+            border-radius: 9px;
+            padding: 11px 17px;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .appointment-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid #e8ebf0;
+            border-radius: 13px;
+            padding: 19px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            transition: .2s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(30, 50, 80, .06);
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .stat-blue { background: #edf2ff; color: #315fca; }
+        .stat-orange { background: #fff4e5; color: #d58a19; }
+        .stat-purple { background: #f1edff; color: #7656c9; }
+        .stat-green { background: #e8f7ef; color: #23945b; }
+
+        .stat-info small {
+            display: block;
+            font-size: 12px;
+            color: #8992a0;
+            margin-bottom: 4px;
+        }
+
+        .stat-info strong {
+            font-size: 23px;
+            color: #263247;
+            font-weight: 750;
+        }
+
+        .appointments-panel {
+            background: #fff;
+            border: 1px solid #e8ebf0;
+            border-radius: 13px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .appointments-toolbar {
+            padding: 19px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #edf0f4;
+        }
+
+        .toolbar-title {
+            font-size: 16px;
+            font-weight: 750;
+            color: #263247;
+        }
+
+        .toolbar-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .appointments-search {
+            width: min(100%, 330px);
+            min-height: 41px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .appointments-filter {
+            width: 175px;
+            min-height: 41px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .appointments-table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        .appointments-table thead th {
+            background: #f8f9fb;
+            color: #778295;
+            font-size: 11px;
+            font-weight: 750;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            padding: 15px 17px;
+            border-bottom: 1px solid #edf0f4;
+            white-space: nowrap;
+        }
+
+        .appointments-table tbody td {
+            padding: 16px 17px;
+            border-bottom: 1px solid #f0f2f5;
+            color: #465267;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .appointments-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .appointments-table tbody tr:hover {
+            background: #fafbfd;
+        }
+
+        .person-name {
+            font-weight: 700;
+            color: #263247;
+        }
+
+        .secondary-info {
+            display: block;
+            font-size: 11px;
+            color: #929baa;
+            margin-top: 4px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .status-pending { background: #fff4e5; color: #bd7914; }
+        .status-confirmed { background: #edf2ff; color: #315fca; }
+        .status-progress { background: #f1edff; color: #7656c9; }
+        .status-complete { background: #e8f7ef; color: #218653; }
+        .status-canceled { background: #ffeded; color: #c34c4c; }
+
+        .table-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            min-width: 220px;
+        }
+
+        .table-actions .btn {
+            font-size: 11px;
+            font-weight: 650;
+            border-radius: 7px;
+            white-space: nowrap;
+        }
+
+        .status-form {
+            display: flex;
+            gap: 5px;
+            min-width: 165px;
+        }
+
+        .status-form .form-select {
+            min-width: 120px;
+            font-size: 11px;
+            border-radius: 7px;
+        }
+
+        .empty-state {
+            padding: 55px 20px;
+            text-align: center;
+            color: #8992a0;
+        }
+
+        .empty-state i {
+            font-size: 38px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .empty-state strong {
+            color: #465267;
+        }
+
+        .final-value {
+            font-weight: 750;
+            color: #218653;
+            white-space: nowrap;
+        }
+
+        .undefined-value {
+            color: #a0a7b3;
+            font-size: 12px;
+        }
+
+        .modal-content {
+            border: none;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, .12);
+        }
+
+        .modal-header,
+        .modal-footer {
+            padding: 19px 23px;
+            border-color: #edf0f4;
+        }
+
+        .modal-body {
+            padding: 23px;
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 750;
+            color: #263247;
+        }
+
+        .modal-description {
+            font-size: 12px;
+            color: #8992a0;
+            margin-top: 5px;
+        }
+
+        .modal-body .form-label {
+            font-size: 13px;
+            font-weight: 650;
+            color: #586477;
+        }
+
+        .modal-body .form-control {
+            min-height: 43px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .modal-body textarea.form-control {
+            min-height: 95px;
+        }
+
+        .service-summary {
+            background: #f7f9fc;
+            border: 1px solid #edf0f4;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .service-summary small {
+            display: block;
+            font-size: 11px;
+            color: #8992a0;
+            margin-bottom: 4px;
+        }
+
+        .service-summary strong {
+            font-size: 13px;
+            color: #263247;
+        }
+
+        .modal-body .required-label::after {
+            content: " *";
+            color: #dc3545;
+        }
+
+        .appointments-empty-filter {
+            display: none;
+            padding: 35px 20px;
+            text-align: center;
+            color: #8992a0;
+        }
+
+        @media (max-width: 1100px) {
+            .appointment-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .appointments-content {
+                padding: 20px 14px;
+            }
+
+            .appointment-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 13px;
+                gap: 9px;
+            }
+
+            .stat-icon {
+                width: 37px;
+                height: 37px;
+                font-size: 17px;
+            }
+
+            .stat-info strong {
+                font-size: 19px;
+            }
+
+            .appointments-toolbar {
+                padding: 16px;
+                align-items: stretch;
+            }
+
+            .toolbar-controls {
+                justify-content: stretch;
+            }
+
+            .appointments-search,
+            .appointments-filter {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .appointment-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- MENU LATERAL -->
+    <div th:replace="~{admin/fragments/menu-admin :: menuAdmin}"></div>
+
+    <main class="admin-main">
+
+        <!-- CABEÇALHO -->
+        <header class="admin-topbar">
+            <div>
+                <h5>Agendamentos</h5>
+                <small>Administração / Agendamentos</small>
+            </div>
+
+            <div class="admin-user">
+                <div class="text-end">
+                    <strong class="d-block">Administrador</strong>
+                    <small>admin@turboplus.com.br</small>
+                </div>
+
+                <div class="admin-avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-content appointments-content">
+
+            <!-- TÍTULO -->
+            <div class="appointments-heading">
+                <div>
+                    <h2>Gestão de serviços</h2>
+                    <p>Gerencie os atendimentos, acompanhe os serviços e registre as conclusões.</p>
+                </div>
+
+                <a th:href="@{/admin/agendamentos/novo}"
+                   class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i>
+                    Novo agendamento
+                </a>
+            </div>
+
+            <!-- INDICADORES -->
+            <div class="appointment-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-blue">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <small>Total de agendamentos</small>
+                        <strong th:text="${totalAgendamentos}">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-orange">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                    <div class="stat-info">
+                        <small>Pendentes</small>
+                        <strong th:text="${pendentes}">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-purple">
+                        <i class="bi bi-tools"></i>
+                    </div>
+                    <div class="stat-info">
+                        <small>Em andamento</small>
+                        <strong th:text="${emAndamento}">0</strong>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon stat-green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <small>Concluídos</small>
+                        <strong th:text="${concluidos}">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TABELA -->
+            <section class="appointments-panel">
+
+                <div class="appointments-toolbar">
+
+                    <strong class="toolbar-title">
+                        <i class="bi bi-list-ul text-primary me-2"></i>
+                        Agenda de serviços
+                    </strong>
+
+                    <div class="toolbar-controls">
+
+                        <input type="search"
+                               id="pesquisaAgendamentos"
+                               class="form-control appointments-search"
+                               placeholder="Pesquisar cliente, placa, veículo ou serviço..."
+                               aria-label="Pesquisar agendamentos">
+
+                        <select id="filtroStatus"
+                                class="form-select appointments-filter"
+                                aria-label="Filtrar por status">
+
+                            <option value="">Todos os status</option>
+                            <option value="PENDENTE">Pendentes</option>
+                            <option value="CONFIRMADO">Confirmados</option>
+                            <option value="EM_ANDAMENTO">Em andamento</option>
+                            <option value="CONCLUIDO">Concluídos</option>
+                            <option value="CANCELADO">Cancelados</option>
+
+                        </select>
+
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="appointments-table" id="tabelaAgendamentos">
+
+                        <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Veículo</th>
+                            <th>Serviço</th>
+                            <th>Data e horário</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="a : ${agendamentos}"
+                            th:attr="data-status=${a.status}">
+
+                            <!-- CLIENTE -->
+                            <td>
+                                <span class="person-name"
+                                      th:text="${a.cliente.nome}"></span>
+
+                                <span class="secondary-info"
+                                      th:text="'Cliente #' + ${a.cliente.id}"></span>
+                            </td>
+
+                            <!-- VEÍCULO -->
+                            <td>
+                                <span class="person-name"
+                                      th:text="${a.veiculo.marca + ' ' + a.veiculo.modelo}"></span>
+
+                                <span class="secondary-info"
+                                      th:text="${a.veiculo.placa}"></span>
+                            </td>
+
+                            <!-- SERVIÇO -->
+                            <td>
+                                <span th:text="${a.servico}"></span>
+                            </td>
+
+                            <!-- DATA -->
+                            <td>
+                                <span th:text="${#temporals.format(a.dataHora, 'dd/MM/yyyy')}"></span>
+
+                                <span class="secondary-info"
+                                      th:text="${#temporals.format(a.dataHora, 'HH:mm')}"></span>
+                            </td>
+
+                            <!-- VALOR -->
+                            <td>
+                                <span th:if="${a.status == 'CONCLUIDO' and a.valorTotal != null}"
+                                      class="final-value"
+                                      th:text="${#numbers.formatCurrency(a.valorTotal)}"></span>
+
+                                <span th:unless="${a.status == 'CONCLUIDO' and a.valorTotal != null}"
+                                      class="undefined-value">
+                                    A definir
+                                </span>
+                            </td>
+
+                            <!-- STATUS -->
+                            <td>
+                                <span class="status"
+                                      th:classappend="${a.status == 'PENDENTE'} ? ' status-pending' :
+                                      (${a.status == 'CONFIRMADO'} ? ' status-confirmed' :
+                                      (${a.status == 'EM_ANDAMENTO'} ? ' status-progress' :
+                                      (${a.status == 'CONCLUIDO'} ? ' status-complete' : ' status-canceled')))"
+                                      th:text="${a.status == 'PENDENTE' ? 'Pendente' :
+                                      (a.status == 'CONFIRMADO' ? 'Confirmado' :
+                                      (a.status == 'EM_ANDAMENTO' ? 'Em andamento' :
+                                      (a.status == 'CONCLUIDO' ? 'Concluído' : 'Cancelado')))}">
+                                </span>
+                            </td>
+
+                            <!-- AÇÕES -->
+                            <td>
+
+                                <div class="table-actions"
+                                     th:if="${a.status != 'CONCLUIDO' and a.status != 'CANCELADO'}">
+
+                                    <form th:action="@{/admin/agendamentos/status/{id}(id=${a.id})}"
+                                          method="post"
+                                          class="status-form">
+
+                                        <select name="status"
+                                                class="form-select form-select-sm"
+                                                aria-label="Atualizar status">
+
+                                            <option value="PENDENTE"
+                                                    th:selected="${a.status == 'PENDENTE'}">
+                                                Pendente
+                                            </option>
+
+                                            <option value="CONFIRMADO"
+                                                    th:selected="${a.status == 'CONFIRMADO'}">
+                                                Confirmado
+                                            </option>
+
+                                            <option value="EM_ANDAMENTO"
+                                                    th:selected="${a.status == 'EM_ANDAMENTO'}">
+                                                Em andamento
+                                            </option>
+
+                                            <option value="CANCELADO">
+                                                Cancelado
+                                            </option>
+
+                                        </select>
+
+                                        <button type="submit"
+                                                class="btn btn-outline-primary btn-sm"
+                                                title="Salvar status">
+                                            <i class="bi bi-check-lg"></i>
+                                        </button>
+
+                                    </form>
+
+                                    <button type="button"
+                                            class="btn btn-success btn-sm"
+                                            data-bs-toggle="modal"
+                                            th:attr="data-bs-target=|#modalFinalizar-${a.id}|">
+
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Finalizar
+
+                                    </button>
+
+                                </div>
+
+                                <span th:if="${a.status == 'CONCLUIDO'}"
+                                      class="text-success small fw-semibold">
+                                    <i class="bi bi-check-circle-fill me-1"></i>
+                                    Serviço finalizado
+                                </span>
+
+                                <span th:if="${a.status == 'CANCELADO'}"
+                                      class="text-danger small fw-semibold">
+                                    <i class="bi bi-x-circle-fill me-1"></i>
+                                    Cancelado
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- LISTA VAZIA -->
+                        <tr th:if="${#lists.isEmpty(agendamentos)}">
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <i class="bi bi-calendar2-x"></i>
+                                    <strong>Nenhum agendamento cadastrado</strong>
+                                    <p class="mb-0 mt-2">
+                                        Cadastre um novo atendimento para começar.
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div class="appointments-empty-filter"
+                         id="mensagemSemResultado">
+                        <i class="bi bi-search fs-3 d-block mb-2"></i>
+                        Nenhum agendamento encontrado com esses filtros.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- MODAIS DE FINALIZAÇÃO -->
+            <div th:each="a : ${agendamentos}"
+                 th:if="${a.status != 'CONCLUIDO' and a.status != 'CANCELADO'}">
+
+                <div class="modal fade"
+                     th:id="|modalFinalizar-${a.id}|"
+                     tabindex="-1"
+                     aria-hidden="true">
+
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+                        <div class="modal-content">
+
+                            <form th:action="@{/admin/agendamentos/finalizar/{id}(id=${a.id})}"
+                                  method="post"
+                                  class="form-finalizar">
+
+                                <div class="modal-header">
+
+                                    <div>
+                                        <h5 class="modal-title">
+                                            <i class="bi bi-clipboard-check text-success me-2"></i>
+                                            Finalizar serviço
+                                        </h5>
+
+                                        <p class="modal-description mb-0">
+                                            Registre o valor e os detalhes do atendimento realizado.
+                                        </p>
+                                    </div>
+
+                                    <button type="button"
+                                            class="btn-close"
+                                            data-bs-dismiss="modal"
+                                            aria-label="Fechar">
+                                    </button>
+
+                                </div>
+
+                                <div class="modal-body">
+
+                                    <!-- RESUMO -->
+                                    <div class="service-summary mb-4">
+
+                                        <div class="row g-3">
+
+                                            <div class="col-md-4">
+                                                <small>Cliente</small>
+                                                <strong th:text="${a.cliente.nome}"></strong>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <small>Veículo</small>
+                                                <strong th:text="${a.veiculo.marca + ' ' + a.veiculo.modelo}"></strong>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <small>Serviço</small>
+                                                <strong th:text="${a.servico}"></strong>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- VALOR -->
+                                    <div class="mb-3">
+
+                                        <label class="form-label required-label">
+                                            Valor total do serviço (R$)
+                                        </label>
+
+                                        <div class="input-group">
+                                            <span class="input-group-text">R$</span>
+
+                                            <input type="number"
+                                                   name="valorTotal"
+                                                   class="form-control"
+                                                   min="0.01"
+                                                   max="99999999.99"
+                                                   step="0.01"
+                                                   placeholder="350.00"
+                                                   required>
+                                        </div>
+
+                                        <small class="text-secondary">
+                                            Informe o valor final cobrado pelo atendimento.
+                                        </small>
+
+                                    </div>
+
+                                    <!-- OBSERVAÇÕES -->
+                                    <div class="mb-3">
+
+                                        <label class="form-label">
+                                            Observações técnicas
+                                        </label>
+
+                                        <textarea name="observacoes"
+                                                  class="form-control"
+                                                  rows="3"
+                                                  maxlength="2000"
+                                                  placeholder="Descreva os procedimentos realizados, peças utilizadas e detalhes técnicos..."></textarea>
+
+                                    </div>
+
+                                    <!-- COMENTÁRIO -->
+                                    <div>
+
+                                        <label class="form-label">
+                                            Comentário sobre o atendimento
+                                        </label>
+
+                                        <textarea name="comentario"
+                                                  class="form-control"
+                                                  rows="3"
+                                                  maxlength="2000"
+                                                  placeholder="Adicione informações importantes sobre o atendimento..."></textarea>
+
+                                    </div>
+
+                                    <div class="alert alert-info mt-4 mb-0 small">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        Ao confirmar, o agendamento será marcado como concluído. O valor será considerado nos totais financeiros do cliente e do veículo.
+                                    </div>
+
+                                </div>
+
+                                <div class="modal-footer">
+
+                                    <button type="button"
+                                            class="btn btn-light"
+                                            data-bs-dismiss="modal">
+                                        Cancelar
+                                    </button>
+
+                                    <button type="submit"
+                                            class="btn btn-success">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Confirmar conclusão
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- RODAPÉ -->
+        <div th:replace="~{admin/fragments/footer-admin :: footerAdmin}"></div>
+
+    </main>
+
+</div>
+
+<script th:src="@{/js/admin/auth.js}"></script>
+
+<script>
+    protegerPaginaAdmin();
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const campoPesquisa = document.getElementById("pesquisaAgendamentos");
+        const filtroStatus = document.getElementById("filtroStatus");
+        const tabela = document.getElementById("tabelaAgendamentos");
+        const linhas = tabela.querySelectorAll("tbody tr[data-status]");
+        const mensagemSemResultado = document.getElementById("mensagemSemResultado");
+
+        function filtrarAgendamentos() {
+
+            const termo = campoPesquisa.value
+                .toLocaleLowerCase("pt-BR")
+                .trim();
+
+            const statusSelecionado = filtroStatus.value;
+
+            let encontrados = 0;
+
+            linhas.forEach(function (linha) {
+
+                const texto = linha.innerText.toLocaleLowerCase("pt-BR");
+                const status = linha.dataset.status;
+
+                const correspondeTexto = texto.includes(termo);
+                const correspondeStatus =
+                    !statusSelecionado || status === statusSelecionado;
+
+                const mostrar = correspondeTexto && correspondeStatus;
+
+                linha.hidden = !mostrar;
+
+                if (mostrar) {
+                    encontrados++;
+                }
+
+            });
+
+            mensagemSemResultado.style.display =
+                encontrados === 0 && linhas.length > 0 ? "block" : "none";
+        }
+
+        campoPesquisa.addEventListener("input", filtrarAgendamentos);
+        filtroStatus.addEventListener("change", filtrarAgendamentos);
+
+        // Evita envio duplo ao finalizar um atendimento.
+        document.querySelectorAll(".form-finalizar").forEach(function (form) {
+
+            form.addEventListener("submit", function (event) {
+
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    form.reportValidity();
+                    return;
+                }
+
+                const botao = form.querySelector('button[type="submit"]');
+
+                if (botao) {
+                    botao.disabled = true;
+                    botao.innerHTML =
+                        '<span class="spinner-border spinner-border-sm me-2"></span>Finalizando...';
+                }
+
+            });
+
+        });
+
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

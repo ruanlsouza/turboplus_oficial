@@ -1,0 +1,71 @@
+
+<nav th:fragment="menu"
+     class="navbar navbar-expand-lg navbar-light public-navbar sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand brand-logo" th:href="@{/}">
+
+            <span class="brand-symbol">
+                <i class="bi bi-wrench-adjustable"></i>
+            </span>
+
+            <span>
+                TURBO <strong>PLUS</strong>
+                <small>OFICINA AUTOMOTIVA</small>
+            </span>
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuPublico"
+                aria-controls="menuPublico"
+                aria-expanded="false"
+                aria-label="Abrir menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse" id="menuPublico">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Início</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#sobre">A oficina</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#servicos">Serviços</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contato">Contato</a>
+                </li>
+
+                <li class="nav-item ms-lg-3">
+
+                    <a href="#contato" class="nav-contact">
+
+                        <i class="bi bi-whatsapp"></i>
+                        Entre em contato
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
